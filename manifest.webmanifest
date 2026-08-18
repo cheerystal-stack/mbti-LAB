@@ -1,0 +1,9 @@
+{
+  "name": "MBTI LAB",
+  "short_name": "MBTI LAB",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#fff8ef",
+  "theme_color": "#fff8ef",
+  "description": "いろんな人。いろんな形。認知機能と集団を楽しむMBTI LAB。"
+}
