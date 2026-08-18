@@ -1,5 +1,5 @@
 
-const CACHE="mbti-lab-v01";
+const CACHE="mbti-lab-v02-icing";
 const ASSETS=["./","./index.html","./style.css","./app.js","./manifest.webmanifest"];
 self.addEventListener("install",e=>e.waitUntil(caches.open(CACHE).then(c=>c.addAll(ASSETS))));
 self.addEventListener("activate",e=>e.waitUntil(self.clients.claim()));

@@ -140,3 +140,136 @@ button{cursor:pointer}
   .nav-card{padding:15px;min-height:125px;border-radius:24px}
   .nav-card h3{font-size:17px}
 }
+
+
+/* ===== v0.2 ICING UPDATE ===== */
+:root{
+  --icing-cream:#fffaf2;
+  --icing-pink:#fff1f5;
+  --icing-yellow:#fff7d8;
+  --icing-blue:#eef7ff;
+  --icing-orange:#fff0e6;
+  --icing-mint:#eefaf5;
+}
+
+/* More breathing room above the fixed bottom nav */
+body{padding-bottom:126px}
+.app-shell{padding-bottom:62px}
+
+/* Soft icing-cookie cards */
+.card{
+  position:relative;
+  background:linear-gradient(145deg,#fffefa 0%,#fffaf3 100%);
+  border:2px solid rgba(255,255,255,.96);
+  box-shadow:
+    0 12px 22px rgba(105,72,51,.11),
+    0 4px 0 rgba(224,196,173,.20),
+    inset 0 4px 4px rgba(255,255,255,.92),
+    inset 0 -3px 7px rgba(210,175,147,.08);
+}
+.nav-card:nth-child(6n+1){background:linear-gradient(145deg,#fffdf5,#fff6d9)}
+.nav-card:nth-child(6n+2){background:linear-gradient(145deg,#fffafd,#fff0f5)}
+.nav-card:nth-child(6n+3){background:linear-gradient(145deg,#fffefd,#eefaf5)}
+.nav-card:nth-child(6n+4){background:linear-gradient(145deg,#fffefd,#eef7ff)}
+.nav-card:nth-child(6n+5){background:linear-gradient(145deg,#fffefd,#fff0e6)}
+.nav-card:nth-child(6n+6){background:linear-gradient(145deg,#fffefd,#f5efff)}
+
+.nav-card{
+  transform:translateY(0);
+  transition:transform .16s ease, box-shadow .16s ease;
+}
+.nav-card:active{
+  transform:translateY(3px) scale(.99);
+  box-shadow:
+    0 6px 12px rgba(105,72,51,.10),
+    0 2px 0 rgba(224,196,173,.18),
+    inset 0 4px 4px rgba(255,255,255,.9);
+}
+
+/* Stronger glossy icing effect on cognitive-function cookies */
+.cookie{
+  filter:drop-shadow(0 8px 6px rgba(84,54,39,.16));
+}
+.cookie::before{
+  box-shadow:
+    inset 0 7px 5px rgba(255,255,255,.62),
+    inset 0 -7px 8px rgba(115,72,45,.14),
+    0 2px 0 rgba(255,255,255,.7);
+}
+.cookie::after{
+  border-color:rgba(255,255,255,.78);
+  filter:drop-shadow(0 1px 0 rgba(130,86,62,.10));
+}
+.cookie span{
+  color:#554b47;
+  text-shadow:0 2px 1px rgba(255,255,255,.75);
+}
+
+/* Person cards are now tappable */
+.person.clickable{
+  cursor:pointer;
+  transition:transform .15s ease;
+}
+.person.clickable:active{transform:scale(.99)}
+.person-chevron{
+  font-size:24px;
+  color:#c8b9ae;
+  font-weight:500;
+}
+
+/* Person file */
+.person-file-hero{
+  overflow:hidden;
+  padding:22px;
+}
+.person-file-top{
+  display:flex;
+  align-items:center;
+  gap:15px;
+}
+.person-file-avatar{
+  width:68px;height:68px;border-radius:24px;
+  display:grid;place-items:center;
+  font-size:20px;font-weight:950;
+  background:linear-gradient(145deg,#fff,#ffe8d5);
+  box-shadow:inset 0 4px 4px rgba(255,255,255,.9),0 8px 16px rgba(94,64,48,.10);
+}
+.person-file-actions{
+  display:flex;gap:8px;flex-wrap:wrap;margin-top:18px
+}
+.danger{
+  border:0;border-radius:999px;padding:11px 15px;
+  background:#fff0f0;color:#a44f54;font-weight:850
+}
+.stack-big{
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:8px;
+  margin-top:18px;
+}
+.stack-big .position{
+  text-align:center;
+  background:rgba(255,255,255,.72);
+}
+.stack-big .cookie{margin:auto}
+.stack-big strong{display:block;margin-top:7px}
+.stack-big small{font-size:9px;color:var(--muted)}
+
+/* Decorative icing sprinkles */
+.hero::after{
+  content:"";
+  position:absolute;
+  width:120px;height:120px;
+  right:-46px;top:-48px;
+  border-radius:50%;
+  background:rgba(255,217,92,.24);
+  box-shadow:-70px 112px 0 rgba(255,159,190,.13),-150px 18px 0 rgba(141,200,255,.12);
+  pointer-events:none;
+}
+
+@media (max-width:430px){
+  body{padding-bottom:132px}
+  .app-shell{padding-bottom:68px}
+  .stack-big{gap:6px}
+  .stack-big .position{padding:10px 5px}
+}

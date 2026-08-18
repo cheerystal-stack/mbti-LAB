@@ -13,7 +13,7 @@ const TYPES = {
 const FUNCTIONS = {
   Ne:{
     name:"外向的直感", eng:"Extraverted Intuition", keyword:"POSSIBILITY",
-    color:"#ffd95c", shape:"circle",
+    color:"#FFE16A", shape:"circle",
     short:"可能性を外へ広げる。連想・発想・『他にもあるかも』を楽しむ。",
     positions:[
       ["① MAIN","可能性を見つけ、次々につなげることが自然。新しい刺激から発想が広がりやすい。"],
@@ -24,7 +24,7 @@ const FUNCTIONS = {
   },
   Ni:{
     name:"内向的直感", eng:"Introverted Intuition", keyword:"INSIGHT",
-    color:"#c5a5ff", shape:"diamond",
+    color:"#D9B83E", shape:"diamond",
     short:"情報を内側でまとめ、一つの意味・流れ・未来像へ収束させる。",
     positions:[
       ["① MAIN","表面の情報からパターンや意味をつかみ、一つの見通しへ深く潜る。"],
@@ -35,7 +35,7 @@ const FUNCTIONS = {
   },
   Se:{
     name:"外向的感覚", eng:"Extraverted Sensing", keyword:"EXPERIENCE",
-    color:"#ff9a75", shape:"triangle",
+    color:"#FF9A6E", shape:"triangle",
     short:"今ここにある現実を直接つかむ。体験・反応・行動の速さ。",
     positions:[
       ["① MAIN","目の前の変化をよく捉え、その場で動く。体験から理解する。"],
@@ -46,7 +46,7 @@ const FUNCTIONS = {
   },
   Si:{
     name:"内向的感覚", eng:"Introverted Sensing", keyword:"MEMORY",
-    color:"#8dc8ff", shape:"arch",
+    color:"#F2B985", shape:"arch",
     short:"過去の経験・既知の感覚・馴染みを参照し、現在を確かめる。",
     positions:[
       ["① MAIN","経験の蓄積を細かく参照し、安定したやり方を作る。"],
@@ -57,7 +57,7 @@ const FUNCTIONS = {
   },
   Te:{
     name:"外向的思考", eng:"Extraverted Thinking", keyword:"ORGANIZE",
-    color:"#8edfc6", shape:"square",
+    color:"#8FCFFF", shape:"square",
     short:"外側の基準・効率・結果を使って、現実を整理し動かす。",
     positions:[
       ["① MAIN","目的達成のために構造化し、判断して動かすことが自然。"],
@@ -68,7 +68,7 @@ const FUNCTIONS = {
   },
   Ti:{
     name:"内向的思考", eng:"Introverted Thinking", keyword:"LOGIC",
-    color:"#87a9ff", shape:"hex",
+    color:"#6F9FEA", shape:"hex",
     short:"自分の中で筋が通るかを検証し、独自の論理モデルを組み立てる。",
     positions:[
       ["① MAIN","まず自分の中で構造を理解し、納得してから動く。"],
@@ -79,7 +79,7 @@ const FUNCTIONS = {
   },
   Fe:{
     name:"外向的感情", eng:"Extraverted Feeling", keyword:"HARMONY",
-    color:"#ff9fbe", shape:"flower",
+    color:"#FFA4BE", shape:"flower",
     short:"人と人の間にある感情・空気・調和へ注意を向ける。",
     positions:[
       ["① MAIN","周囲の感情や関係性が自然に目に入り、場を整えようとする。"],
@@ -90,7 +90,7 @@ const FUNCTIONS = {
   },
   Fi:{
     name:"内向的感情", eng:"Introverted Feeling", keyword:"VALUES",
-    color:"#f1a4d7", shape:"blob",
+    color:"#E88CB5", shape:"blob",
     short:"自分の内側の本音・価値観・『これは大切』を基準にする。",
     positions:[
       ["① MAIN","自分の気持ちや価値観を深く参照し、それに誠実であろうとする。"],
@@ -144,7 +144,7 @@ function home(){
         ${cookie("Ne",true)}${cookie("Ti",true)}${cookie("Fe",true)}${cookie("Se",true)}${cookie("Fi",true)}
       </div>
       <h1>MBTI LAB</h1>
-      <p>いろんな人。いろんな形。<br>ひとりで見ると個性、集まると空気になる。</p>
+      <p>Every mind has its own shape.<br><span style="font-size:12px;font-weight:650">Explore yourself, people, and groups.</span></p>
     </section>
 
     <div class="section-title"><h2>EXPLORE</h2><span>人間研究所へようこそ</span></div>
@@ -211,13 +211,49 @@ function peoplePage(){
     </form>
     <div class="person-list" style="margin-top:13px">
       ${people.map(p=>`
-        <div class="person">
+        <div class="person clickable" onclick="go('person-${p.id}')">
           <div class="avatar">${p.name.slice(0,2)}</div>
           <div class="person-main"><strong>${p.name}</strong><div>${p.mbti} · ${p.source}${p.love?` · ❤️ ${p.love}`:""}</div>${stack(p.mbti)}</div>
-          <button class="ghost" onclick="deletePerson('${p.id}')">×</button>
+          <span class="person-chevron">›</span>
         </div>
       `).join("")}
     </div>
+  `);
+}
+
+
+function personDetail(id){
+  const p=people.find(x=>x.id===id);
+  if(!p) return peoplePage();
+  const labels=["MAIN","SUPPORT","THIRD","INFERIOR"];
+  return shell(`
+    <button class="back" onclick="go('people')">← PEOPLE</button>
+    <section class="card person-file-hero">
+      <div class="person-file-top">
+        <div class="person-file-avatar">${p.name.slice(0,2)}</div>
+        <div>
+          <span class="pill">${p.source}</span>
+          <h2 style="margin:7px 0 2px">${p.name}</h2>
+          <div style="color:var(--muted);font-size:13px">${p.mbti}${p.love?` · ❤️ ${p.love}`:""}</div>
+        </div>
+      </div>
+
+      <div class="stack-big">
+        ${TYPES[p.mbti].map((f,i)=>`
+          <button class="position" style="border:0" onclick="go('function-${f}')">
+            ${cookie(f)}
+            <strong>${f}</strong>
+            <small>${labels[i]}</small>
+          </button>
+        `).join("")}
+      </div>
+
+      <div class="person-file-actions">
+        <button class="ghost" onclick="go('functions')">認知機能を見る</button>
+        <button class="ghost" onclick="go('compare')">COMPARE</button>
+        ${p.id!=="me"?`<button class="danger" onclick="deletePerson('${p.id}')">削除</button>`:""}
+      </div>
+    </section>
   `);
 }
 
@@ -310,7 +346,12 @@ function addPerson(e){
 }
 function deletePerson(id){
   if(id==="me") return;
-  people=people.filter(p=>p.id!==id); save(STORAGE.people,people); render();
+  const p=people.find(x=>x.id===id);
+  if(!p) return;
+  if(!confirm(`${p.name}をPEOPLEから削除しますか？`)) return;
+  people=people.filter(x=>x.id!==id);
+  save(STORAGE.people,people);
+  go("people");
 }
 function addGroup(e){
   e.preventDefault(); const fd=new FormData(e.target);
@@ -343,6 +384,7 @@ function render(){
   else if(route==="functions") html=functionsPage();
   else if(route.startsWith("function-")) html=functionDetail(route.split("-")[1]);
   else if(route==="people") html=peoplePage();
+  else if(route.startsWith("person-")) html=personDetail(route.slice(7));
   else if(route==="groups") html=groupsPage();
   else if(route==="compare") html=comparePage();
   else if(route==="love") html=lovePage();

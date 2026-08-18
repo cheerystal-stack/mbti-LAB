@@ -1,23 +1,23 @@
-# MBTI LAB v0.1
+# MBTI LAB v0.2 — ICING UPDATE
 
-カラフルな「認知機能クッキー」を中心にした、MBTI / 認知機能 / PEOPLE / GROUPS のPWA初号機。
+## 今回の改修
+- HOMEコピーを `Every mind has its own shape.` に変更
+- 認知機能の色を体系化
+  - N = yellow
+  - S = orange
+  - T = blue
+  - F = pink
+  - e = 明るめ / i = 少し深め
+- 認知機能クッキーをさらにぷっくり・つやつや化
+- EXPLOREカードを淡いアイシングカラー＋厚みのあるカードへ
+- PEOPLEカードをタップ式に変更
+- PERSON FILEを新設
+- PERSON FILEから各認知機能へ直接移動
+- 削除をPERSON FILEへ移し、確認ダイアログを追加
+- スマホ下部余白を増加
 
-## v0.1 に入っているもの
-- 8認知機能を色＋形で表現したCSSクッキー
-- 16タイプの機能スタック
-- 各機能の MAIN / SUPPORT / THIRD / INFERIOR 解説
-- PEOPLE 登録（localStorage）
-- GROUP 作成・所属編集
-- GROUP の E/I・S/N・T/F・J/P 簡易分布
-- COMPARE 初期画面
-- LoveType コード保存
-- PWA用 manifest / service worker
-
-## 次に増築したいもの
+## 次の候補
 - 16 TYPE MAP
-- GROUP DNA（上位認知機能の構成）
+- GROUP DNA
 - ME IN THIS GROUP
-- COMPARE の SAME SITUATION
-- LoveType 4軸データ
-- Quick Check
-- ホーム画面アイコン
+- COMPARE人物選択 + SAME SITUATION
