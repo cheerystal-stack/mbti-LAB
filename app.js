@@ -397,4 +397,15 @@ window.addEventListener("hashchange",render);
 document.querySelectorAll(".bottom-nav button").forEach(b=>b.addEventListener("click",()=>go(b.dataset.route)));
 render();
 
-if("serviceWorker" in navigator){ window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(()=>{})); }
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", async () => {
+    try {
+      const reg = await navigator.serviceWorker.register("./sw.js", {
+        updateViaCache: "none"
+      });
+      await reg.update();
+    } catch (e) {
+      console.warn("Service Worker update failed:", e);
+    }
+  });
+}

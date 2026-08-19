@@ -1,23 +1,22 @@
-# MBTI LAB v0.2 — ICING UPDATE
+# MBTI LAB v0.2.1 — CACHE FIX
 
-## 今回の改修
-- HOMEコピーを `Every mind has its own shape.` に変更
-- 認知機能の色を体系化
-  - N = yellow
-  - S = orange
-  - T = blue
-  - F = pink
-  - e = 明るめ / i = 少し深め
-- 認知機能クッキーをさらにぷっくり・つやつや化
-- EXPLOREカードを淡いアイシングカラー＋厚みのあるカードへ
-- PEOPLEカードをタップ式に変更
-- PERSON FILEを新設
-- PERSON FILEから各認知機能へ直接移動
-- 削除をPERSON FILEへ移し、確認ダイアログを追加
-- スマホ下部余白を増加
+Safari / PWA の旧版居座り対策版です。
 
-## 次の候補
-- 16 TYPE MAP
-- GROUP DNA
-- ME IN THIS GROUP
-- COMPARE人物選択 + SAME SITUATION
+## キャッシュ撲滅対策
+- `style.css?v=021` / `app.js?v=021` とURL自体を更新
+- Service Workerを **network-first** に変更
+- `skipWaiting()` で新Service Workerを待機させない
+- `clients.claim()` で早めに新Service Workerへ切り替え
+- activate時に旧キャッシュを削除
+- `updateViaCache: "none"` を指定
+- アプリ起動時に `registration.update()` を実行
+
+## アップロード後
+GitHub Pagesのデプロイが緑になったら、最初の1回だけ公開URL末尾に
+`?v=021`
+を付けて開いてください。
+
+例:
+`https://cheerystal-stack.github.io/mbti-LAB/?v=021`
+
+その後は通常URLへ戻してOKです。
